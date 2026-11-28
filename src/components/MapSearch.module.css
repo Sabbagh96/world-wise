@@ -1,0 +1,13 @@
+.searchBox { position: absolute; z-index: 1000; top: 2.4rem; left: 2.4rem; width: min(48rem, calc(100% - 36rem)); color: var(--color-dark--0); }
+.searchBox form { display: flex; padding: 0.6rem; background: white; border-radius: 14px; box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.24); }
+.searchBox input { background: transparent; }
+.searchBox form button, .selected button { border: 0; padding: 0.8rem 1.4rem; border-radius: 9px; background: var(--color-brand--2); font-weight: 800; cursor: pointer; white-space: nowrap; }
+.searchBox ul { list-style: none; margin-top: 0.6rem; max-height: 24rem; overflow-y: auto; border-radius: 12px; background: white; box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.18); }
+.searchBox li button { display: flex; width: 100%; flex-direction: column; padding: 1rem 1.3rem; border: 0; border-bottom: 1px solid #e7ece9; background: transparent; text-align: left; cursor: pointer; }
+.searchBox li button:hover { background: #effaf5; }
+.searchBox li span { color: #66716b; font-size: 1.1rem; }
+.selected { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 0.7rem; padding: 0.8rem 1rem; border-radius: 12px; background: white; box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.16); }
+.selected span { display: flex; flex-direction: column; }
+.selected small { color: #66716b; }
+.error { margin-top: 0.6rem; padding: 0.8rem; border-radius: 8px; background: #fff0e8; color: #9a3412; font-size: 1.2rem; }
+@media (max-width: 1100px) { .searchBox { top: 9.5rem; width: calc(100% - 4.8rem); } }
