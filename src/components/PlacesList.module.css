@@ -1,0 +1,15 @@
+.wrapper { display: flex; flex-direction: column; gap: 0.9rem; }
+.heading { display: flex; justify-content: space-between; align-items: center; }
+.heading span { padding: 0.25rem 0.55rem; border-radius: 20px; background: rgba(0, 196, 106, 0.15); color: var(--color-brand--2); font-size: 0.9rem; font-weight: 800; }
+.list { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+.place { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.9rem; padding: 0.9rem; border: 1px solid transparent; border-radius: 10px; background: var(--color-dark--1); }
+.place:hover { border-color: rgba(0, 196, 106, 0.45); }
+.pin { color: var(--color-brand--2); }
+.placeImage { width: 4.6rem; height: 4.6rem; border-radius: 8px; object-fit: cover; }
+.details { min-width: 0; display: flex; flex-direction: column; }
+.details strong { font-size: 1.25rem; }
+.details span { overflow: hidden; color: var(--color-light--1); font-size: 1rem; text-overflow: ellipsis; white-space: nowrap; }
+.details small { color: var(--color-brand--1); }
+.place button { border: 0; padding: 0.45rem 0.7rem; border-radius: 6px; background: var(--color-brand--2); font-weight: 800; cursor: pointer; }
+.place button:disabled { opacity: 0.55; cursor: default; }
+.note, .status { color: var(--color-brand--1); font-size: 1.05rem !important; }
