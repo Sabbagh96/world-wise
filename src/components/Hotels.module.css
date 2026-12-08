@@ -1,0 +1,32 @@
+.hotelsPage { width: 100%; max-height: 67vh; overflow-y: auto; padding-right: 0.4rem; display: flex; flex-direction: column; gap: 1.5rem; }
+.hotelsPage header > span { color: var(--color-brand--2); font-weight: 800; letter-spacing: 0.14em; }
+.hotelsPage header h2 { font-size: 2.4rem; line-height: 1.2; }
+.hotelsPage header p { color: var(--color-light--1); font-size: 1.15rem; }
+.searchForm { display: grid; grid-template-columns: 1.6fr 1fr 1fr 0.7fr; gap: 0.8rem; padding: 1.2rem; background: var(--color-dark--2); border-radius: 14px; }
+.searchForm label { font-size: 1.05rem; color: var(--color-light--1); }
+.searchForm input { margin-top: 0.35rem; padding: 0.75rem; font-size: 1.2rem; }
+.searchForm button { grid-column: 1 / -1; border: 0; padding: 0.9rem; border-radius: 8px; background: var(--color-brand--2); color: var(--color-dark--0); font-weight: 800; cursor: pointer; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.toolbar div { display: flex; gap: 0.4rem; }
+.toolbar button { border: 1px solid var(--color-dark--2); padding: 0.5rem 0.7rem; border-radius: 20px; color: var(--color-light--2); background: transparent; cursor: pointer; font-size: 1rem; }
+.toolbar button.active { border-color: var(--color-brand--2); background: rgba(0, 196, 106, 0.12); }
+.list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+.hotel { min-height: 11rem; display: grid; grid-template-columns: 11rem 1fr auto; gap: 1.2rem; padding: 1rem; background: var(--color-dark--2); border: 1px solid transparent; border-radius: 14px; overflow: hidden; transition: 0.2s; }
+.hotel:hover { border-color: rgba(0, 196, 106, 0.55); transform: translateY(-1px); }
+.hotel img, .imageFallback { width: 11rem; height: 9rem; object-fit: cover; border-radius: 10px; }
+.imageFallback { display: grid; place-items: center; background: linear-gradient(135deg, var(--color-dark--0), #355048); font-size: 3rem; }
+.details { min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.details strong { font-size: 1.45rem; }
+.details small { color: var(--color-light--1); display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.source { width: fit-content; color: var(--color-brand--2); font-size: 0.9rem; font-weight: 800; text-transform: uppercase; }
+.action { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; text-align: right; }
+.action > strong { color: var(--color-brand--1); font-size: 1.45rem; }
+.action > span { max-width: 12rem; color: var(--color-light--1); font-size: 0.9rem; }
+.action button { margin-top: 0.8rem; border: 0; padding: 0.6rem 1rem; border-radius: 8px; background: var(--color-brand--2); font-weight: 800; cursor: pointer; }
+.action button:disabled { opacity: 0.55; cursor: default; }
+.noPrice { color: var(--color-light--2) !important; font-size: 1.1rem !important; }
+.compact { grid-template-columns: 7rem 1fr auto; min-height: 8rem; }
+.compact img, .compact .imageFallback { width: 7rem; height: 6rem; }
+.empty, .error { padding: 1.5rem; border-radius: 10px; background: var(--color-dark--2); color: var(--color-light--1); text-align: center; }
+.error { color: #ffb18a; }
+@media (max-width: 900px) { .searchForm { grid-template-columns: 1fr 1fr; } .hotel { grid-template-columns: 8rem 1fr; } .hotel img, .imageFallback { width: 8rem; } .action { grid-column: 1 / -1; align-items: flex-start; text-align: left; } }

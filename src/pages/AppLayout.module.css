@@ -1,0 +1,11 @@
+.app {
+  height: 100vh;
+  padding: 2.4rem;
+  overscroll-behavior-y: none;
+  display: flex;
+  position: relative;
+}
+
+@media (max-width: 900px) {
+  .app { padding: 1.2rem; }
+}
