@@ -1,0 +1,59 @@
+# WorldWise — travel diary with a real map
+
+Pin the cities you visit on an interactive map, keep notes and dates for each one, search any place on earth, and ask the built-in assistant for a trip idea. A small Express API keeps the third-party keys on the server instead of in the browser bundle.
+
+
+## Features
+
+- Interactive map with Leaflet + OpenStreetMap, click anywhere to add a city
+- City search and reverse geocoding through Geoapify
+- Trip dates per city, notes, and a visited / not-visited counter
+- AI trip assistant (Gemini) that suggests what to do in a city
+- Optional live hotel offers through Amadeus' test environment
+- Express API with caching and per-service timeouts, so a slow provider never freezes the UI
+
+## Stack
+
+| Part | Tools |
+| --- | --- |
+| Frontend | React 18, Vite 4, React Router 6, react-leaflet, react-datepicker |
+| API | Node + Express 5, dotenv |
+| Services | Geoapify (geocoding), Google Gemini (assistant), Amadeus (hotel offers, optional) |
+
+## Run it locally
+
+```bash
+git clone https://github.com/Sabbagh96/world-wise.git
+cd world-wise
+npm install
+cp .env.example .env      # add your keys
+npm run dev:all           # Vite on :5173 + API on :9001
+```
+
+### Environment variables
+
+```env
+GEOAPIFY_API_KEY=
+GEMINI_API_KEY=
+GEMINI_MODEL=
+AMADEUS_API_KEY=
+AMADEUS_API_SECRET=
+API_PORT=9001
+```
+
+Only `GEOAPIFY_API_KEY` and `GEMINI_API_KEY` are required; hotel offers stay disabled without the Amadeus pair.
+
+## Structure
+
+```
+src/
+  pages/       map, city, form, home
+  components/  map, sidebar, city list, spinner
+  contexts/    cities state
+  services/    API calls to the local Express server
+server/index.js  Express API: geocoding, assistant, hotel offers, with caching
+```
+
+## Status
+
+Working locally. Deployment notes in [DEPLOYMENT.md](DEPLOYMENT.md).
