@@ -148,6 +148,7 @@ app.get("/api/health", (request, response) => {
     geoapify: Boolean(process.env.GEOAPIFY_API_KEY),
     gemini: Boolean(process.env.GEMINI_API_KEY),
     amadeus: Boolean(process.env.AMADEUS_API_KEY && process.env.AMADEUS_API_SECRET),
+    xotelo: Boolean(process.env.XOTELO_API_KEY),
   });
 });
 
@@ -192,6 +193,79 @@ app.get("/api/places", async (request, response, next) => {
   } catch (error) { next(error); }
 });
 
+function isoDay(offset = 0) {
+  const date = new Date();
+  date.setUTCDate(date.getUTCDate() + offset);
+  return date.toISOString().slice(0, 10);
+}
+
+function distanceKm(lat1, lng1, lat2, lng2) {
+  const toRad = (value) => (value * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+async function xotelo(path, params) {
+  const url = new URL(`https://xotelo-hotel-prices.p.rapidapi.com${path}`);
+  Object.entries(params).forEach(([key, value]) => url.searchParams.set(key, value));
+  const data = await getJson(url.toString(), {
+    headers: {
+      "X-RapidAPI-Key": process.env.XOTELO_API_KEY,
+      "X-RapidAPI-Host": "xotelo-hotel-prices.p.rapidapi.com",
+    },
+  }, 9000);
+  return data;
+}
+
+async function xoteloPrice(hotelKey, checkIn, checkOut, adults) {
+  try {
+    const data = await xotelo("/api/rates", { hotel_key: hotelKey, chk_in: checkIn, chk_out: checkOut, adults: String(adults), rooms: "1", currency: "USD" });
+    const rates = (data.result?.rates || []).filter((rate) => Number(rate.rate) > 0);
+    if (!rates.length) return null;
+    const best = rates.reduce((low, rate) => (Number(rate.rate) < Number(low.rate) ? rate : low));
+    return { price: Number(best.rate), currency: data.result?.currency || "USD", provider: best.name || best.code || "live offer" };
+  } catch {
+    return null;
+  }
+}
+
+async function xoteloHotels({ name, country, lat, lng, checkIn, checkOut, adults }) {
+  const query = [name, country].filter(Boolean).join(" ").trim();
+  if (query.length < 2) return [];
+  const search = await xotelo("/api/search", { query });
+  const locations = search.result?.list || search.result?.locations || [];
+  const location = locations.find((item) => String(item.key || "").startsWith("g")) || locations[0];
+  if (!location?.key) return [];
+  const list = await xotelo("/api/list", { location_key: location.key, limit: "30" });
+  const numericLat = Number(lat);
+  const numericLng = Number(lng);
+  const hotels = (list.result?.list || [])
+    .filter((hotel) => Number.isFinite(Number(hotel.geo?.latitude)) && Number.isFinite(Number(hotel.geo?.longitude)))
+    .map((hotel) => ({
+      id: hotel.key,
+      key: hotel.key,
+      name: hotel.name,
+      address: hotel.accommodation_type || "Hotel",
+      lat: Number(hotel.geo.latitude),
+      lng: Number(hotel.geo.longitude),
+      rating: hotel.review_summary?.rating || null,
+      image: hotel.image || null,
+      website: hotel.url || null,
+      distance: Number.isFinite(numericLat) && Number.isFinite(numericLng)
+        ? Math.round(distanceKm(numericLat, numericLng, Number(hotel.geo.latitude), Number(hotel.geo.longitude)) * 10) / 10
+        : null,
+      source: "Tripadvisor via xotelo",
+    }))
+    .sort((a, b) => (a.distance ?? 999) - (b.distance ?? 999))
+    .slice(0, 6);
+  return Promise.all(hotels.map(async (hotel) => {
+    const offer = await xoteloPrice(hotel.key, checkIn, checkOut, adults);
+    return offer ? { ...hotel, price: offer.price, currency: offer.currency, room: `${checkIn} to ${checkOut} · ${offer.provider}` } : hotel;
+  }));
+}
+
 let token;
 let tokenExpiry = 0;
 async function amadeusToken() {
@@ -218,7 +292,17 @@ async function amadeusHotels({ lat, lng, checkIn, checkOut, adults }) {
 
 app.get("/api/hotels", async (request, response, next) => {
   try {
-    const { lat, lng, checkIn, checkOut, adults = "1" } = request.query;
+    const { lat, lng, name = "", country = "", adults = "1" } = request.query;
+    const checkIn = request.query.checkIn || isoDay(1);
+    const checkOut = request.query.checkOut || isoDay(3);
+    if (process.env.XOTELO_API_KEY) {
+      try {
+        const liveHotels = await xoteloHotels({ name, country, lat, lng, checkIn, checkOut, adults });
+        if (liveHotels.length) return response.json(liveHotels);
+      } catch (error) {
+        console.error("xotelo hotels failed:", error.message);
+      }
+    }
     if (process.env.AMADEUS_API_KEY && process.env.AMADEUS_API_SECRET && checkIn && checkOut) return response.json(await amadeusHotels({ lat, lng, checkIn, checkOut, adults }));
     let hotels;
     if (process.env.GEOAPIFY_API_KEY) {

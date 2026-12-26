@@ -23,11 +23,13 @@ export function fetchNearbyPlaces({ lat, lng }) {
   return request(`/api/places?lat=${lat}&lng=${lng}`);
 }
 
-export function fetchHotels({ lat, lng, checkIn, checkOut, adults = 1 }) {
+export function fetchHotels({ lat, lng, checkIn, checkOut, adults = 1, name, country }) {
   const params = new URLSearchParams({ lat, lng, adults });
   if (checkIn) params.set("checkIn", checkIn);
   if (checkOut) params.set("checkOut", checkOut);
-  return request(`/api/hotels?${params}`, {}, 6500);
+  if (name) params.set("name", name);
+  if (country) params.set("country", country);
+  return request(`/api/hotels?${params}`, {}, 20000);
 }
 
 export async function fetchFallbackHotels(location) {
