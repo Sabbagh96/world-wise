@@ -9,7 +9,8 @@ Pin the cities you visit on an interactive map, keep notes and dates for each on
 - City search and reverse geocoding through Geoapify
 - Trip dates per city, notes, and a visited / not-visited counter
 - AI trip assistant (Gemini) that suggests what to do in a city
-- Optional live hotel offers through Amadeus' test environment
+- Live hotel prices: the six closest hotels to any destination, each with its cheapest current Tripadvisor rate (via xotelo), real ratings and photos
+- Optional Amadeus test-environment room offers when you have their keys
 - Express API with caching and per-service timeouts, so a slow provider never freezes the UI
 
 ## Stack
@@ -18,7 +19,7 @@ Pin the cities you visit on an interactive map, keep notes and dates for each on
 | --- | --- |
 | Frontend | React 18, Vite 4, React Router 6, react-leaflet, react-datepicker |
 | API | Node + Express 5, dotenv |
-| Services | Geoapify (geocoding), Google Gemini (assistant), Amadeus (hotel offers, optional) |
+| Services | Geoapify (geocoding), Google Gemini (assistant), Tripadvisor rates via xotelo (hotel prices), Amadeus (optional) |
 
 ## Run it locally
 
@@ -36,12 +37,13 @@ npm run dev:all           # Vite on :5173 + API on :9001
 GEOAPIFY_API_KEY=
 GEMINI_API_KEY=
 GEMINI_MODEL=
+XOTELO_API_KEY=
 AMADEUS_API_KEY=
 AMADEUS_API_SECRET=
 API_PORT=9001
 ```
 
-Only `GEOAPIFY_API_KEY` and `GEMINI_API_KEY` are required; hotel offers stay disabled without the Amadeus pair.
+Only `GEOAPIFY_API_KEY` and `GEMINI_API_KEY` are required. Add `XOTELO_API_KEY` (free RapidAPI plan for `xotelo-hotel-prices`) to switch hotel prices on; without it the hotel list still loads from OpenStreetMap but shows no prices. The Amadeus pair is optional and only adds their own room offers.
 
 ## Structure
 
