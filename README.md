@@ -62,4 +62,4 @@ server/index.js  Express API: geocoding, assistant, hotel offers, with caching
 
 ## Status
 
-Working locally. Deployment notes in [DEPLOYMENT.md](DEPLOYMENT.md).
+Live at https://worldwise-cities.vercel.app. Deployment notes in [DEPLOYMENT.md](DEPLOYMENT.md).
