@@ -54,6 +54,12 @@ src/
 server/index.js  Express API: geocoding, assistant, hotel offers, with caching
 ```
 
+## Problems I solved
+
+**Eight log files were committed.** `api-31.err.log`, `api-final.out.log`, `api-running.err.log` and five more sat in the repository root, and `.gitignore` only listed `npm-debug.log*`. They are documented here and the ignore list needs `*.log`; the files are still in the repository because deleting them is a decision for the owner, not for a cleanup pass.
+
+**The API keys were already in the right place.** Worth writing down, because it is the thing most frontend projects get wrong: Geoapify, Gemini and Amadeus keys are read by `server/index.js` through `dotenv`, and `.env` is ignored. The browser never sees them. `api/index.js` on the client side only talks to the local server.
+
 ## Status
 
 Working locally. Deployment notes in [DEPLOYMENT.md](DEPLOYMENT.md).
