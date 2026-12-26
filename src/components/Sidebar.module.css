@@ -1,5 +1,6 @@
 .sidebar {
   flex-basis: 56rem;
+  flex-shrink: 0;
   background-color: var(--color-dark--1);
   padding: 3rem 5rem 3.5rem 5rem;
 
@@ -15,6 +16,24 @@
 
 .footer {
   margin-top: auto;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    flex-basis: auto;
+    width: 100%;
+    height: auto;
+    padding: 1.6rem 1.2rem;
+    border-radius: 12px;
+  }
+
+  .sidebar > :global(form) {
+    margin-block: 1.6rem;
+  }
+
+  .footer {
+    margin-top: 1.6rem;
+  }
 }
 
 .copyright {

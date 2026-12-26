@@ -13,3 +13,10 @@
 .cityList::-webkit-scrollbar {
   width: 0;
 }
+
+@media (max-width: 900px) {
+  .cityList {
+    height: auto;
+    max-height: 52vh;
+  }
+}

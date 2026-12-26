@@ -2,6 +2,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1.2rem;
+  flex-wrap: wrap;
 }
 
 .nav ul {
@@ -23,6 +25,27 @@
 /* CSS Modules feature */
 .nav a:global(.active) {
   color: var(--color-brand--2);
+}
+
+@media (max-width: 700px) {
+  .nav {
+    gap: 0.8rem 1.4rem;
+  }
+
+  .nav ul {
+    gap: 1.4rem;
+    flex-wrap: wrap;
+  }
+
+  .nav a:link,
+  .nav a:visited {
+    font-size: 1.2rem;
+  }
+
+  a.ctaLink:link,
+  a.ctaLink:visited {
+    padding: 0.6rem 1.2rem;
+  }
 }
 
 a.ctaLink:link,

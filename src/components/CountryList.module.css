@@ -10,3 +10,11 @@
   align-content: start;
   gap: 1.6rem;
 }
+
+@media (max-width: 900px) {
+  .countryList {
+    height: auto;
+    max-height: 52vh;
+    gap: 1rem;
+  }
+}

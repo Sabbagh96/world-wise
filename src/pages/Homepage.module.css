@@ -1,5 +1,5 @@
 .homepage {
-  height: calc(100vh - 5rem);
+  min-height: calc(100vh - 5rem);
   margin: 2.5rem;
   background-image: linear-gradient(
       rgba(36, 42, 46, 0.8),
@@ -14,7 +14,8 @@
 .homepage section {
   display: flex;
   flex-direction: column;
-  height: 85%;
+  height: auto;
+  min-height: 70vh;
   align-items: center;
   justify-content: center;
   gap: 2.5rem;
@@ -31,4 +32,27 @@
   font-size: 1.9rem;
   color: var(--color-light--1);
   margin-bottom: 2.5rem;
+}
+
+@media (max-width: 700px) {
+  .homepage {
+    margin: 1.2rem;
+    padding: 1.6rem 1.4rem 2.4rem;
+  }
+
+  .homepage section {
+    min-height: 62vh;
+    gap: 1.8rem;
+    padding-top: 2.4rem;
+  }
+
+  .homepage h1 {
+    font-size: 2.9rem;
+    line-height: 1.25;
+  }
+
+  .homepage h2 {
+    width: 100%;
+    font-size: 1.5rem;
+  }
 }
